@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign in · Nebula Space</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/login.css" />
+</head>
+<body>
+  <div class="login-bg-orbit"></div>
+  <div class="login-bg-glow"></div>
+
+  <main class="login-wrapper">
+    <section class="login-card glass-card">
+      <header class="login-header">
+        <div class="login-logo">
+          <div class="logo-dot"></div>
+          <span>Nebula Space</span>
+        </div>
+        <p class="login-subtitle">一个为创作者准备的安静空间</p>
+      </header>
+
+      <div class="login-tabs">
+        <button id="tabSignIn" class="login-tab active">登录</button>
+        <button id="tabSignUp" class="login-tab">注册</button>
+      </div>
+
+      <form class="login-form" id="authForm">
+        <div class="form-group">
+          <label for="username">用户名</label>
+          <input id="username" class="input" placeholder="例如：cs22-kim" />
+        </div>
+        <div class="form-group">
+          <label for="password">密码</label>
+          <input id="password" class="input" type="password" placeholder="设置一个简单密码" />
+        </div>
+
+        <div class="login-footer">
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span id="submitLabel">登录</span>
+          </button>
+          <span class="login-hint" id="modeHint">没有账号？右上切换到注册模式</span>
+        </div>
+
+        <p class="login-msg" id="feedback"></p>
+      </form>
+    </section>
+
+    <section class="login-side-copy">
+      <h1>Welcome to your<br />creative campus space.</h1>
+      <p>
+        登录后你可以进入留言广场、个人空间，与志同道合的人一起发布项目、互相点赞和交流。
+      </p>
+      <div class="login-badges">
+        <span class="badge">Glassmorphism UI</span>
+        <span class="badge">Multi-user board</span>
+        <span class="badge">Project hub</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>

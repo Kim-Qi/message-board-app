@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nebula Space · 留言空间</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+
+
+
+
+
+<body>
+  <div class="app-bg-orbit"></div>
+
+  <div class="app-shell">
+    <!-- 顶部导航 -->
+    <header class="app-header glass-card">
+      <div class="header-left">
+        <div class="logo-mark">
+          <div class="logo-dot"></div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Nebula Space</div>
+          <div class="brand-sub">Campus creative & message space</div>
+        </div>
+      </div>
+
+      <nav class="app-nav">
+        <button class="nav-item active" data-view="feed">留言广场</button>
+        <button class="nav-item" data-view="profile">我的空间</button>
+        <button class="nav-item" data-view="projects">协同项目</button>
+      </nav>
+
+      <div class="header-right">
+        <div class="user-pill" id="userPill">
+          <div class="user-avatar" id="userAvatar">👤</div>
+          <div class="user-meta">
+            <div class="user-name" id="userName">User</div>
+            <div class="user-tag">在线</div>
+          </div>
+        </div>
+        <button class="btn-ghost" id="btnLogout">退出</button>
+      </div>
+    </header>
+
+    <!-- 主体区域 -->
+    <main class="app-main">
+      <!-- 左侧个人摘要 -->
+      <aside class="sidebar glass-card">
+        <h2 class="sidebar-title">个人摘要</h2>
+        <p class="sidebar-line" id="profileSummary">
+          登录后将从你的发言自动生成一个小简介。
+        </p>
+        <div class="sidebar-section">
+          <div class="sidebar-label">累计留言</div>
+          <div class="sidebar-value" id="statPosts">0</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">获得点赞</div>
+          <div class="sidebar-value" id="statLikes">0</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">参与项目</div>
+          <div class="sidebar-value" id="statProjects">0</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">关注</div>
+          <div class="sidebar-value" id="statFollows">0</div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">粉丝</div>
+          <div class="sidebar-value" id="statFans">0</div>
+         </div>
+
+      </aside>
+
+      <!-- 中间主视图区域（视图切换） -->
+      <section class="view-stack">
+        <!-- 留言广场 -->
+        <section class="view active" id="view-feed">
+          <div class="composer glass-card">
+            <h2>发一条新留言</h2>
+            <textarea id="msgInput" class="textarea" maxlength="200"
+              placeholder="今天的灵感、吐槽、收获，写点什么吧…"></textarea>
+            <div class="composer-footer">
+              <span class="small-text" id="charCounter">0 / 200</span>
+              <button class="btn-primary" id="btnSend">发布</button>
+            </div>
+            <p class="small-text error" id="msgError"></p>
+          </div>
+
+          <div class="list-header">
+            <h2>最新留言</h2>
+
+            <div class="feed-filter">
+              <button class="filter-btn active" data-filter="all">全部</button>
+              <button class="filter-btn" data-filter="follow">关注</button>
+            </div>
+
+            <span class="badge" id="feedCount">0 条</span>
+          </div>
+          <div id="feedEmpty" class="empty-hint glass-card">
+            这里还没有留言，成为第一个发声的人吧。
+          </div>
+          <div class="message-list" id="feedList"></div>
+
+        </section>
+
+        <!-- 我的空间 -->
+        <section class="view" id="view-profile">
+          <div class="glass-card profile-hero">
+            <div class="hero-left">
+              <div class="hero-avatar" id="heroAvatar">👤</div>
+              <div>
+                <h2 id="heroName">我的空间</h2>
+                <p id="heroSub">这里会汇总你在 Nebula Space 中的一切足迹。</p>
+              </div>
+            </div>
+          </div>
+ 
+           <!-- 新增：头像设置卡片 -->
+            <div class="glass-card avatar-settings">
+              <h3>头像设置</h3>
+              <p class="small-text">
+                你可以随机切换一个系统头像，或者从本地上传一张图片作为头像（只保存在当前设备，按用户名区分）。
+              </p>
+
+              <div class="avatar-actions">
+                <button class="btn-ghost" id="btnRandomAvatar">随机头像</button>
+                <button class="btn-ghost" id="btnUploadAvatar">上传图片</button>
+                <input type="file" id="avatarFile" accept="image/*" style="display: none" />
+              </div>
+            </div>
+
+            
+          <div class="list-header">
+            <h3>我发布的留言</h3>
+          </div>
+          <div id="myEmpty" class="empty-hint glass-card">
+            你还没有发布过任何留言。
+          </div>
+          <div class="message-list" id="myList"></div>
+        </section>
+
+        <!-- 协同项目 -->
+        <section class="view" id="view-projects">
+          <div class="glass-card projects-composer">
+            <h2>发布一个协同项目</h2>
+            <input id="projTitle" class="input" placeholder="项目标题，例如：一起做一个课程评价网站？" />
+            <textarea id="projDesc" class="textarea" maxlength="280"
+              placeholder="项目简介、需要什么角色、预期时间…"></textarea>
+            <div class="composer-footer">
+              <span class="small-text" id="projCounter">0 / 280</span>
+              <button class="btn-primary" id="btnCreateProject">发布项目</button>
+            </div>
+            <p class="small-text error" id="projError"></p>
+          </div>
+
+          <div class="list-header">
+            <h3>当前项目</h3>
+          </div>
+          <div id="projEmpty" class="empty-hint glass-card">
+            目前还没有项目，先发布一个试试？
+          </div>
+          <div class="project-list" id="projList"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+    <!-- Spotlight 全局搜索 -->
+  <div id="spotlightOverlay" class="spotlight-overlay" style="display: none;">
+    <div class="spotlight-backdrop"></div>
+    <div class="spotlight-box glass-card">
+      <div class="spotlight-header">
+        <span class="spotlight-hint">按 ⌘K / Ctrl+K 打开搜索</span>
+        <button class="spotlight-close" id="spotlightCloseBtn">✕</button>
+      </div>
+      <input
+        id="spotlightInput"
+        class="input spotlight-input"
+        placeholder="搜索留言、用户、项目…"
+      />
+      <div class="spotlight-results" id="spotlightResults">
+        <div class="spotlight-empty">输入关键词开始搜索。</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
